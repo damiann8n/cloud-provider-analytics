@@ -1,0 +1,12 @@
+Ejecucion: 2026-12-04 23:34:10.040897
+
+TEST 1 - reglas de calidad (validar_eventos)
+  t_ok_v1        esperado=None                 obtenido=None
+  t_ok_v2        esperado=None                 obtenido=None
+  t_costo_neg    esperado=costo_negativo       obtenido=costo_negativo
+  t_sin_unit     esperado=unit_nulo_con_value  obtenido=unit_nulo_con_value
+  sin_event_id   esperado=event_id_nulo        obtenido=event_id_nulo
+  linea_rota     esperado=registro_corrupto    obtenido=registro_corrupto
+TEST 1 OK
+TEST 2 OK - D-01: un FX por moneda y mes, USD = 1
+TEST 3 OK - Gold concilia con Silver (revenue, tickets, GenAI, anomalias)

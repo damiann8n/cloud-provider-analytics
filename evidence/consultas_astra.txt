@@ -1,27 +1,63 @@
 Consulta 1 - org_0lvsnujz del 2025-08-01 al 2025-08-07
-    usage_date    service daily_cost_usd requests
-0   2025-08-01  analytics        24.6844    363.0
-1   2025-08-01   database        13.6787    241.0
-2   2025-08-01    storage         8.4007    399.0
-3   2025-08-02  analytics        33.5652    374.0
-4   2025-08-02   database         0.8243     None
-5   2025-08-02    storage         2.2995    109.0
-6   2025-08-03  analytics         5.1203    124.0
-7   2025-08-03    storage         6.4308    355.0
-8   2025-08-04  analytics        30.2652    439.0
-9   2025-08-04   database         1.5956     None
-10  2025-08-04    storage         7.0998    153.0
-11  2025-08-05  analytics        13.1185    207.0
-12  2025-08-05   database         6.9888    115.0
-13  2025-08-05    storage          4.175    223.0
-14  2025-08-06  analytics        17.2325    242.0
-15  2025-08-06   database        12.1056    233.0
-16  2025-08-06    storage         7.6186    352.0
-17  2025-08-07  analytics        30.8738    392.0
-18  2025-08-07    storage         2.3952    109.0
+usage_date   service  daily_cost_usd  requests
+2025-08-01 analytics         24.6844     363.0
+2025-08-01  database         13.6787     241.0
+2025-08-01   storage          8.4007     399.0
+2025-08-02 analytics         33.5652     374.0
+2025-08-02  database          0.8243       NaN
+2025-08-02   storage          2.2995     109.0
+2025-08-03 analytics          5.1203     124.0
+2025-08-03   storage          6.4308     355.0
+2025-08-04 analytics         30.2652     439.0
+2025-08-04  database          1.5956       NaN
+2025-08-04   storage          7.0998     153.0
+2025-08-05 analytics         13.1185     207.0
+2025-08-05  database          6.9888     115.0
+2025-08-05   storage          4.1750     223.0
+2025-08-06 analytics         17.2325     242.0
+2025-08-06  database         12.1056     233.0
+2025-08-06   storage          7.6186     352.0
+2025-08-07 analytics         30.8738     392.0
+2025-08-07   storage          2.3952     109.0
 
 Consulta 2 - Top 3 servicios por costo en 14 dias - org_0lvsnujz
-   cost_14d    service
-0  406.2605  analytics
-1  148.3036   database
-2   61.1472    storage
+ cost_14d   service
+ 406.2605 analytics
+ 148.3036  database
+  61.1472   storage
+
+Consulta 3 - Tickets criticos y tasa de SLA breach por dia, del 2025-08-02 al 2025-08-31
+ticket_date  sla_breach_rate  sla_breaches  tickets
+ 2025-08-31              0.0             0        1
+ 2025-08-28              0.0             0        1
+ 2025-08-27              0.0             0        1
+ 2025-08-24              0.0             0        1
+ 2025-08-23              0.0             0        1
+ 2025-08-20              0.0             0        2
+ 2025-08-17              0.0             0        1
+ 2025-08-15              0.0             0        1
+ 2025-08-12              0.0             0        1
+ 2025-08-11              0.0             0        1
+ 2025-08-09              0.0             0        1
+ 2025-08-08              0.0             0        1
+ 2025-08-05              0.0             0        1
+ 2025-08-04              0.0             0        2
+ 2025-08-02              0.0             0        1
+
+Consulta 4 - Revenue mensual en USD (creditos e impuestos aplicados) - org_h2m5zja8
+     month  credits_usd currency  fx_aplicado  revenue_usd  subtotal_usd  taxes_usd
+2025-08-01        25.33      USD          1.0       406.28        356.70      74.91
+2025-07-01         8.92      USD          1.0      1118.66        931.88     195.70
+2025-06-01        17.98      USD          1.0       510.57        436.82      91.73
+
+Consulta 5 - Tokens GenAI y costo por dia, del 14/07 al 22/07/2025 - org_h2m5zja8
+usage_date  costo_genai_usd  costo_por_1k_tokens  genai_tokens  schema_version
+2025-07-22           1.5351               0.4344        3534.0               2
+2025-07-21          38.2290              11.0937        3446.0               2
+2025-07-20          47.5518               5.9173        8036.0               2
+2025-07-19          64.9734              10.9457        5936.0               2
+2025-07-18          45.4783              12.6575        3593.0               2
+2025-07-17          29.4384                  NaN           NaN               1
+2025-07-16          33.5034                  NaN           NaN               1
+2025-07-15          20.0740                  NaN           NaN               1
+2025-07-14          17.9625                  NaN           NaN               1

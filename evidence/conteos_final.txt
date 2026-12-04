@@ -1,0 +1,13 @@
+Ejecucion: 2026-12-04 23:33:48.715091
+
+  silver/customers                        80 filas
+  silver/billing                         240 filas
+  silver/support_tickets                1000 filas
+  gold/org_daily_usage_by_service      11050 filas
+  gold/revenue_by_org_month              240 filas
+  gold/tickets_by_org_date               984 filas
+  gold/genai_tokens_by_org_date         1131 filas
+  gold/cost_anomaly_mart               11050 filas
+  gold/org_segments (ML)                  80 filas
+
+Anomalias de costo (MAD, umbral 3.5): 143

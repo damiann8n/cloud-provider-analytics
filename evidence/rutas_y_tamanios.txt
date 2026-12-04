@@ -8,7 +8,12 @@
 32K	/content/datalake/bronze/support_tickets
 12M	/content/datalake/bronze/usage_events
 36K	/content/datalake/bronze/users
+1.2M	/content/datalake/gold/cost_anomaly_mart
+724K	/content/datalake/gold/genai_tokens_by_org_date
 1.2M	/content/datalake/gold/org_daily_usage_by_service
+24K	/content/datalake/gold/org_segments
+52K	/content/datalake/gold/revenue_by_org_month
+1.4M	/content/datalake/gold/tickets_by_org_date
 20K	/content/datalake/gold/top_services_14d
 16K	/content/datalake/landing/billing_monthly.csv
 8.0K	/content/datalake/landing/customers_orgs.csv
@@ -19,6 +24,9 @@
 13M	/content/datalake/landing/usage_events_stream
 72K	/content/datalake/landing/users.csv
 1.2M	/content/datalake/quarantine/usage_events
+64K	/content/datalake/silver/billing
+20K	/content/datalake/silver/customers
+36K	/content/datalake/silver/support_tickets
 3.3M	/content/datalake/silver/usage_events
 
-910
+1154

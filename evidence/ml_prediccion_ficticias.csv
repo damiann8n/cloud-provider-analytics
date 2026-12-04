@@ -1,0 +1,4 @@
+org_id,costo_total,genai_tokens,servicios,segmento,dist_Consumo medio,dist_Chicas,dist_GenAI intensivo
+ficticia_genai,2900.0,85000,5,GenAI intensivo,2.78,5.81,0.74
+ficticia_media,1600.0,0,3,Consumo medio,0.3,3.76,2.52
+ficticia_chica,650.0,0,2,Chicas,4.08,0.54,5.5

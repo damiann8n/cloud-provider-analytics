@@ -1,4 +1,4 @@
-Ejecucion: 2026-11-25 00:24:21.886151
+Ejecucion: 2026-12-04 23:33:48.712367
 
 Batch CSV -> Bronze (leidas / en bronze)
   customers_orgs           80     80
