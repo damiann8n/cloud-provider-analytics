@@ -12,7 +12,51 @@ Pipeline de datos con **PySpark** para el área de datos de un proveedor de nube
 |---|---|---|
 | Primera entrega · Diseño y fundación | 07/10/2026 19:00 h | ✅ Entregada |
 | Segunda entrega · Implementación técnica | 25/11/2026 19:00 h | ✅ Entregada |
-| Evaluación final · MVP y defensa | 09/12/2026 19:00 h | ⚪ Pendiente (ver [BACKLOG.md](BACKLOG.md)) |
+| Evaluación final · MVP y defensa | 09/12/2026 19:00 h | 🟡 En preparación: código y documentación listos, falta presentación y video (ver [BACKLOG.md](BACKLOG.md)) |
+
+## Evaluación final · MVP integrado y defensa (09/12/2026)
+
+Esta tabla sigue el alcance obligatorio de la consigna (sección 7.2) y dice dónde encontrar cada punto. Las celdas nuevas del notebook empiezan con un comentario `#Celda A`, `#Celda B`, etc.
+
+| # | Ítem de la consigna | Dónde está |
+|---|---|---|
+| 1 | Pipeline completo, batch y streaming, hasta el consumo | [01 · Pipeline](notebooks/01_pipeline.ipynb) · diagrama final en [03 · Arquitectura](docs/03_arquitectura.md), sección 3.6 |
+| 2 | Arquitectura consistente y trazabilidad requisitos–datos–salidas | [03 · Arquitectura](docs/03_arquitectura.md) (3.6) · [10 · Diccionario de datos](docs/10_diccionario_datos.md) (origen y celda de cada tabla) |
+| 3 | Data Lake Landing/Bronze/Silver/Gold en Parquet, particiones, calidad y evolución de esquema | [04 · Data Lake](docs/04_data_lake.md) · [D-03](DECISIONS.md), D-07, D-09 · [diccionario](docs/10_diccionario_datos.md) |
+| 4 | Procesamiento Spark evidenciado con logs y conteos | [conteos_final.txt](evidence/conteos_final.txt) · [conteos_e_idempotencia.txt](evidence/conteos_e_idempotencia.txt) |
+| 5 | Serving en AstraDB, query-first, 5 consultas | Celda H · [cql/consultas.cql](cql/consultas.cql) · [D-06](DECISIONS.md), D-11 · [consultas_astra.txt](evidence/consultas_astra.txt) |
+| 6 | Analítica / Machine Learning con métricas y limitaciones | Celdas G (anomalías MAD), I y J (K-Means) · [D-10 y D-12](DECISIONS.md) · [curva del codo](evidence/ml_curva_codo.png) |
+| 7 | Calidad, quarantine, metadatos, linaje, seguridad y observabilidad | [D-07 y D-08](DECISIONS.md) · [09 · Gobierno](docs/09_gobierno_y_pruebas.md) · [quarantine por motivo](evidence/quarantine_por_motivo.csv) |
+| 8 | Configuración externalizada, errores, idempotencia, pruebas y reinicio | [config/](config/) · prueba de idempotencia · Celda K ([tests.txt](evidence/tests.txt)) · Quickstart (más abajo) |
+| 9 | Documentación técnica y presentación ejecutiva | [docs/](docs/) · [DECISIONS.md](DECISIONS.md) · presentación: pendiente |
+| 10 | Demostración reproducible y defensa | Quickstart (más abajo) |
+
+### Marts Gold (consigna 7.3) y consultas (7.4)
+
+| Dominio | Mart | Celda | Consulta en AstraDB |
+|---|---|---|---|
+| FinOps | `org_daily_usage_by_service` | streaming (`foreachBatch`) | 1 · costos y requests por rango de fechas |
+| FinOps | `top_services_14d` (derivado del anterior) | top 14 | 2 · top-N servicios en 14 días |
+| Soporte | `tickets_by_org_date` | E | 3 · tickets críticos y SLA breach, últimos 30 días |
+| FinOps | `revenue_by_org_month` | D | 4 · revenue mensual en USD |
+| Producto / GenAI | `genai_tokens_by_org_date` | F | 5 · tokens GenAI y costo por día |
+| FinOps | `cost_anomaly_mart` | G | — (queda en Gold) |
+| ML | `org_segments` | I | — (queda en Gold) |
+
+### Resultados de la entrega final
+
+| Tabla | Filas | Detalle |
+|---|---|---|
+| Silver `customers` | 80 | 12 con NPS nulo (11 de origen, 1 fuera de rango) |
+| Silver `billing` | 240 | 240 con FX corregido (D-01) |
+| Silver `support_tickets` | 1.000 | 40 CSAT inválidos, 240 abiertos |
+| Gold `revenue_by_org_month` | 240 | Revenue USD: jun 60.541,74 · jul 53.855,29 · ago 49.605,74 |
+| Gold `tickets_by_org_date` | 984 | 1.000 tickets, 95 con SLA incumplido |
+| Gold `genai_tokens_by_org_date` | 1.131 | 2.418.410 tokens · USD 28.290,10 |
+| Gold `cost_anomaly_mart` | 11.050 | 143 anomalías (MAD, umbral 3,5) |
+| Gold `org_segments` | 80 | GenAI intensivo 24 · Consumo medio 36 · Chicas 20 |
+| AstraDB, tablas nuevas | 364 + 240 + 1.131 | Consultas 3, 4 y 5 |
+| Tests (Celda K) | 3 de 3 | Calidad, D-01 y conciliación Gold–Silver |
 
 ## Segunda entrega · Implementación técnica (25/11/2026)
 
@@ -35,7 +79,7 @@ Esta tabla sigue el checklist de la consigna (sección 9.2) y dice dónde encont
 | README Quickstart, logs y evidencias | Este README · carpeta [evidence/](evidence/) |
 | Backlog final priorizado (incluye el plan de ML) | [BACKLOG.md](BACKLOG.md) |
 
-### Resultados principales
+### Resultados de la segunda entrega
 
 | Capa | Filas |
 |---|---|
@@ -65,10 +109,14 @@ Las credenciales **nunca** se escriben en el notebook ni en el repositorio.
 
 1. Abrir el pipeline en Colab:
    [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/damiann8n/cloud-provider-analytics/blob/main/notebooks/01_pipeline.ipynb)
-2. **Entorno de ejecución → Ejecutar todas** (tarda entre 5 y 8 minutos).
-3. Si Colab pide permiso para usar los secrets, aceptar.
+2. Si el menú **Entorno de ejecución → Ejecutar todas** aparece deshabilitado (pasa al abrirlo directo desde GitHub), hacer primero **Archivo → Guardar una copia en Drive** y trabajar sobre esa copia. Otra opción es ejecutar celda por celda con **Shift + Enter**.
+3. **Entorno de ejecución → Ejecutar todas** (tarda unos 10 a 12 minutos; el ML entrena 70 modelos para elegir k).
+4. Si Colab pide permiso para usar los secrets, aceptar.
+5. Al final, descargar `/content/evidence.zip` desde el panel de archivos: tiene todas las evidencias de la corrida.
 
-El notebook instala PySpark y astrapy, clona este repo, descomprime el dataset en `/content/datalake/landing` y corre todo el pipeline hasta AstraDB.
+El notebook instala PySpark y astrapy, clona este repo, descomprime el dataset en `/content/datalake/landing` y corre todo el pipeline hasta AstraDB, el ML y los tests.
+
+**Si AstraDB no responde:** en el plan gratuito, la base **hiberna después de 48 horas sin uso**. Hay que entrar a [astra.datastax.com](https://astra.datastax.com), abrir la base y hacer **Resume database** (tarda unos minutos).
 
 **Si aparece un error en la carga a AstraDB:** a veces el servidor devuelve un error temporal justo después de crear una tabla. La carga es un *upsert*, así que alcanza con volver a ejecutar esa celda: no duplica filas.
 
@@ -101,10 +149,10 @@ cloud-provider-analytics/
 ├── config/        Configuración externalizada (sin credenciales)
 ├── cql/           CREATE TABLE y consultas CQL de AstraDB
 ├── data/          Dataset de muestra (zip)
-├── docs/          Documento de diseño por secciones
-├── evidence/      Conteos, tamaños, muestras de quarantine y resultados de consultas
+├── docs/          Documento de diseño por secciones (01 a 09) y diccionario de datos (10)
+├── evidence/      Conteos, tamaños, quarantine, consultas 1 a 5, ML y tests
 ├── notebooks/     00 exploración · 01 pipeline completo
-├── BACKLOG.md     Trabajo pendiente para el final
+├── BACKLOG.md     Backlog del final y su estado
 ├── DECISIONS.md   Registro de decisiones
 └── README.md
 ```
@@ -123,4 +171,4 @@ Dataset sintético `cloud_provider_challenge_dataset_v1` provisto por la cátedr
 
 ## Tecnologías
 
-PySpark 4.0 · Spark Structured Streaming · Parquet · DataStax AstraDB (Cassandra) · astrapy (Data API) · Google Colab · GitHub
+PySpark 4.0 · Spark Structured Streaming · Spark MLlib · Parquet · DataStax AstraDB (Cassandra) · astrapy (Data API) · Google Colab · GitHub

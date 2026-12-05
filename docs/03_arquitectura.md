@@ -1,7 +1,9 @@
-# 3. Arquitectura v1
+# 3. Arquitectura
 
 > Proyecto: Cloud Provider Analytics · Minería de Datos II · ISTEA 2C 2026
-> Versión: 1.1 · 24/11/2026 (v1.0 del 04/10/2026; ver 3.5) · Patrón elegido: **Lambda** (ver [D-02](../DECISIONS.md))
+> Versión: 2.0 · 09/12/2026 (v1.0 del 04/10/2026, v1.1 del 24/11/2026) · Patrón elegido: **Lambda** (ver [D-02](../DECISIONS.md))
+>
+> La arquitectura final implementada está en la sección **3.6**. Las secciones 3.1 y 3.5 quedan como historia del diseño.
 
 ## 3.1 Diagrama general
 
@@ -81,7 +83,7 @@ Son cosas que atraviesan todo el pipeline, no una sola etapa:
 
 - **Calidad:** reglas de validación en cada paso y quarantine para lo que falla.
 - **Metadatos y linaje:** cada fila guarda de qué archivo vino y cuándo se cargó, así puedo rastrearla hasta el origen.
-- **Seguridad:** sin contraseñas ni tokens en el repo; las credenciales de AstraDB van por variables de entorno.
+- **Seguridad:** sin contraseñas ni tokens en el repo; las credenciales de AstraDB van en Colab Secrets.
 - **Observabilidad:** logs de cada ejecución con conteos (cuántos registros entraron, cuántos pasaron, cuántos fueron a quarantine).
 
 El detalle de cada zona del Data Lake (formatos, particiones, nombres y retención) está en el documento 04.
@@ -119,4 +121,90 @@ flowchart LR
 | Uso `default_keyspace` | No tuve permisos para crear otro keyspace en el plan gratuito (D-06) |
 | `repartition` por fecha antes de escribir | Evita los archivos chicos (D-07) |
 
-Lo que todavía no está implementado (marts de Soporte, revenue, GenAI, anomalías y ML) está en el [BACKLOG](../BACKLOG.md).
+En el Parcial 2 quedaban pendientes los marts de Soporte, revenue, GenAI, anomalías y el ML: están implementados en el final (ver 3.6).
+
+## 3.6 Arquitectura final (evaluación final)
+
+```mermaid
+flowchart LR
+    subgraph FUENTES["Fuentes · Landing"]
+        CSV["7 CSV<br/>maestros y facturación"]
+        JSONL["120 JSONL<br/>eventos de uso"]
+    end
+
+    subgraph BATCH["Camino batch"]
+        BB["Bronze batch<br/>7 tablas"]
+        SM["Silver maestros<br/>customers (D-08)<br/>billing · FX (D-01)<br/>support_tickets (D-08)"]
+    end
+
+    subgraph STREAM["Camino streaming"]
+        BS["Bronze eventos<br/>43.200<br/>watermark 60 días + dedupe"]
+        VAL{"Reglas de<br/>calidad (D-07)"}
+        QUA["Quarantine<br/>2.244"]
+        SE["Silver eventos<br/>40.956"]
+    end
+
+    subgraph GOLD["Gold · marts"]
+        GD["org_daily_usage_by_service<br/>11.050"]
+        T14["top_services_14d"]
+        GEN["genai_tokens_by_org_date<br/>(D-09)"]
+        ANO["cost_anomaly_mart<br/>MAD (D-10)"]
+        REV["revenue_by_org_month"]
+        TK["tickets_by_org_date"]
+        SEG["org_segments<br/>K-Means k=3 (D-12)"]
+    end
+
+    CAS[("AstraDB<br/>5 tablas query-first<br/>(D-06, D-11)")]
+    USR["Consultas 1 a 5<br/>FinOps · Soporte · Producto"]
+
+    CSV -- "spark.read + esquema" --> BB
+    BB --> SM
+    JSONL -- "Query 1: readStream<br/>checkpoint" --> BS
+    BS -- "Query 2: foreachBatch" --> VAL
+    VAL -- "no cumple" --> QUA
+    VAL -- "cumple" --> SE
+    BB -- "customers_orgs<br/>join organizaciones" --> SE
+    SE --> GD
+    GD --> T14
+    GD --> GEN
+    GD --> ANO
+    SM -- "billing" --> REV
+    SM -- "tickets" --> TK
+    GD -- "features" --> SEG
+    TK -- "features" --> SEG
+    GD -- "astrapy · upsert" --> CAS
+    T14 --> CAS
+    REV --> CAS
+    TK -- "suma por severidad y día" --> CAS
+    GEN --> CAS
+    CAS --> USR
+
+    TRANS["Transversal: tests con assert (Celda K) · idempotencia · evidencias en evidence/ · linaje (ingest_ts, source_file) · secretos en Colab Secrets"]
+    USR ~~~ TRANS
+
+    classDef batch fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+    classDef stream fill:#ffedd5,stroke:#c2410c,color:#0f172a
+    classDef gold fill:#fef9c3,stroke:#a16207,color:#0f172a
+    classDef serve fill:#dcfce7,stroke:#15803d,color:#0f172a
+    classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+    classDef trans fill:#f3f4f6,stroke:#6b7280,color:#0f172a,stroke-dasharray:4 3
+    class CSV,BB,SM batch
+    class JSONL,BS,SE stream
+    class GD,T14,GEN,ANO,REV,TK,SEG gold
+    class CAS,USR serve
+    class QUA bad
+    class TRANS trans
+```
+
+**Cómo leerlo:** igual que antes, lo azul es **batch**, lo naranja es **streaming** y lo verde es **serving**. Lo amarillo son los marts de Gold. Los dos caminos se juntan en Silver (los eventos se enriquecen con las organizaciones de Bronze) y en Gold.
+
+| Cambio respecto del Parcial 2 | Dónde |
+|---|---|
+| **Silver de maestros:** organizaciones, facturación con un FX por moneda y mes, y tickets | Celdas A, B y C · D-01, D-08 |
+| **4 marts Gold nuevos:** revenue, tickets, GenAI y anomalías | Celdas D a G · D-09, D-10 |
+| **3 tablas nuevas en Astra** para las consultas 3, 4 y 5 | Celda H · D-11 |
+| **ML:** segmentación de organizaciones con K-Means (MLlib) | Celdas I y J · D-12 |
+| **Tests** con `assert`: reglas de calidad, D-01 y conciliación Gold contra Silver | Celda K |
+| **Evidencias** de todas las capas, las 5 consultas, el ML y los tests | Última celda · `evidence/` |
+
+Las tablas y sus columnas están en el [diccionario de datos](10_diccionario_datos.md).
