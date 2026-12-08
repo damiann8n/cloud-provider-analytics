@@ -12,7 +12,7 @@ Pipeline de datos con **PySpark** para el área de datos de un proveedor de nube
 |---|---|---|
 | Primera entrega · Diseño y fundación | 07/10/2026 19:00 h | ✅ Entregada |
 | Segunda entrega · Implementación técnica | 25/11/2026 19:00 h | ✅ Entregada |
-| Evaluación final · MVP y defensa | 09/12/2026 19:00 h | 🟡 En preparación: código y documentación listos, falta presentación y video (ver [BACKLOG.md](BACKLOG.md)) |
+| Evaluación final · MVP y defensa | 09/12/2026 19:00 h | 🟡 En preparación: código, documentación y presentación listos, falta el video (ver [BACKLOG.md](BACKLOG.md)) |
 
 ## Evaluación final · MVP integrado y defensa (09/12/2026)
 
@@ -28,7 +28,7 @@ Esta tabla sigue el alcance obligatorio de la consigna (sección 7.2) y dice dó
 | 6 | Analítica / Machine Learning con métricas y limitaciones | Celdas G (anomalías MAD), I y J (K-Means) · [D-10 y D-12](DECISIONS.md) · [curva del codo](evidence/ml_curva_codo.png) |
 | 7 | Calidad, quarantine, metadatos, linaje, seguridad y observabilidad | [D-07 y D-08](DECISIONS.md) · [09 · Gobierno](docs/09_gobierno_y_pruebas.md) · [quarantine por motivo](evidence/quarantine_por_motivo.csv) |
 | 8 | Configuración externalizada, errores, idempotencia, pruebas y reinicio | [config/](config/) · prueba de idempotencia · Celda K ([tests.txt](evidence/tests.txt)) · Quickstart (más abajo) |
-| 9 | Documentación técnica y presentación ejecutiva | [docs/](docs/) · [DECISIONS.md](DECISIONS.md) · presentación: pendiente |
+| 9 | Documentación técnica y presentación ejecutiva | [docs/](docs/) · [DECISIONS.md](DECISIONS.md) · [presentación](presentacion/Cloud_Provider_Analytics_Final.pptx) |
 | 10 | Demostración reproducible y defensa | Quickstart (más abajo) |
 
 ### Marts Gold (consigna 7.3) y consultas (7.4)
@@ -152,6 +152,7 @@ cloud-provider-analytics/
 ├── docs/          Documento de diseño por secciones (01 a 09) y diccionario de datos (10)
 ├── evidence/      Conteos, tamaños, quarantine, consultas 1 a 5, ML y tests
 ├── notebooks/     00 exploración · 01 pipeline completo
+├── presentacion/  Presentación ejecutiva del final (.pptx)
 ├── BACKLOG.md     Backlog del final y su estado
 ├── DECISIONS.md   Registro de decisiones
 └── README.md

@@ -3,7 +3,7 @@
 
 Acá ordeno lo que me falta para la entrega final, como pide la consigna después de la segunda entrega: **obligatorio**, **deseable** y **fuera de alcance**.
 
-**Actualización 04/12/2026:** el código del obligatorio está terminado. Falta la presentación y el video.
+**Actualización 08/12/2026:** el código, la documentación y la presentación están terminados. Falta el video.
 
 ## Obligatorio (lo pide la consigna para el final)
 
@@ -16,7 +16,7 @@ Acá ordeno lo que me falta para la entrega final, como pide la consigna despué
 | 4 | Detección de anomalías con **MAD por organización y servicio** (umbral 3,5) y mart `cost_anomaly_mart` | FinOps: costos raros sin borrarlos | ✅ Celda G · D-10 (al final quedó por org + servicio, no solo por servicio) |
 | 5 | Tablas en AstraDB y CQL para las consultas 3, 4 y 5 | Las 5 consultas obligatorias | ✅ Celda H · D-11 · [cql/consultas.cql](cql/consultas.cql) |
 | 6 | Componente de Machine Learning (ver abajo) | Analítica o ML integrado | ✅ Celdas I y J · D-12 |
-| 7 | Diagrama final, diccionario de datos, presentación y video | Artefactos finales | 🟡 Diagrama ([03](docs/03_arquitectura.md), 3.6) y [diccionario](docs/10_diccionario_datos.md) listos · presentación y video pendientes |
+| 7 | Diagrama final, diccionario de datos, presentación y video | Artefactos finales | 🟡 Diagrama ([03](docs/03_arquitectura.md), 3.6), [diccionario](docs/10_diccionario_datos.md) y [presentación](presentacion/Cloud_Provider_Analytics_Final.pptx) listos · video pendiente |
 | 8 | Tests chicos (JSONL de 5 líneas con casos buenos y malos, con `assert`) | Pruebas automatizadas | ✅ Celda K (3 tests: calidad, D-01 y conciliación Gold–Silver) |
 
 Además de lo planificado sumé los marts `revenue_by_org_month` y `tickets_by_org_date` (Celdas D y E) y amplié la celda de evidencias.
